@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Details</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments/header :: header}"></header>
+
+        <section>
+            <h2>Student Details</h2>
+            <div class="summary-box">
+                <p><strong>Name:</strong> <span th:text="${student.firstName + ' ' + student.lastName}"></span></p>
+                <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+                <p><strong>Enrollment date:</strong> <span th:text="${student.enrollmentDate}"></span></p>
+                <p><strong>Major:</strong> <span th:text="${student.major}"></span></p>
+                <p><strong>GPA:</strong> <span th:text="${student.gpa}"></span></p>
+                <p><strong>Credits completed:</strong> <span th:text="${student.creditsCompleted}"></span></p>
+                <p><strong>Status:</strong> <span th:text="${student.active} ? 'Active' : 'Inactive'"></span></p>
+            </div>
+
+            <div class="form-actions">
+                <a class="button-secondary" th:href="@{/}">Back</a>
+                <a class="button-primary" th:href="@{'/student-edit/' + ${student.id}}">Edit</a>
+            </div>
+        </section>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </div>
+</body>
+
+</html>

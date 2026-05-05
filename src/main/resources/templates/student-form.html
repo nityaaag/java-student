@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${formTitle}">Student Form</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments/header :: header}"></header>
+
+        <form th:action="@{${formAction}}" th:object="${student}" method="post">
+            <h2 th:text="${formTitle}">Student Form</h2>
+
+            <div th:if="${student.id != null}">
+                <input type="hidden" th:field="*{id}" />
+            </div>
+
+            <div class="form-field">
+                <label for="firstName">First name</label>
+                <input type="text" id="firstName" th:field="*{firstName}" placeholder="First name" />
+            </div>
+
+            <div class="form-field">
+                <label for="lastName">Last name</label>
+                <input type="text" id="lastName" th:field="*{lastName}" placeholder="Last name" />
+            </div>
+
+            <div class="form-field">
+                <label for="email">Email</label>
+                <input type="email" id="email" th:field="*{email}" placeholder="student@example.com" />
+            </div>
+
+            <div class="form-field">
+                <label for="enrollmentDate">Enrollment date</label>
+                <input type="date" id="enrollmentDate" th:field="*{enrollmentDate}" />
+            </div>
+
+            <div class="form-field">
+                <label for="major">Major</label>
+                <input type="text" id="major" th:field="*{major}" placeholder="Major" />
+            </div>
+
+            <div class="form-field">
+                <label for="gpa">GPA</label>
+                <input type="number" step="0.01" min="0" max="4" id="gpa" th:field="*{gpa}" placeholder="3.5" />
+            </div>
+
+            <div class="form-field">
+                <label for="creditsCompleted">Credits completed</label>
+                <input type="number" min="0" id="creditsCompleted" th:field="*{creditsCompleted}" placeholder="120" />
+            </div>
+
+            <div class="form-field">
+                <label for="active">Status</label>
+                <select id="active" th:field="*{active}">
+                    <option th:value="true">Active</option>
+                    <option th:value="false">Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button class="button-primary" type="submit" th:text="${submitLabel}">Save</button>
+                <a class="button-secondary" th:href="@{/}">Back</a>
+            </div>
+        </form>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </div>
+</body>
+
+</html>

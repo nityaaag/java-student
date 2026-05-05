@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Records</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments/header :: header}"></header>
+
+        <section>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <div>
+                    <h2>Student Records</h2>
+                    <p style="margin:0; color:#555;">Track student status, GPA, and enrollment details.</p>
+                </div>
+                <a class="button-primary" th:href="@{/student-create}">New Student</a>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Major</th>
+                        <th>GPA</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.firstName + ' ' + student.lastName}"></td>
+                        <td th:text="${student.email}"></td>
+                        <td th:text="${student.major}"></td>
+                        <td th:text="${student.gpa}"></td>
+                        <td th:text="${student.active} ? 'Active' : 'Inactive'"></td>
+                        <td class="row-actions">
+                            <a th:href="@{'/student-view/' + ${student.id}}">View</a>
+                            <a th:href="@{'/student-edit/' + ${student.id}}">Edit</a>
+                            <a th:href="@{'/student-delete/' + ${student.id}}" class="delete">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${students.size()} == 0">
+                        <td colspan="6" style="color:#666; padding:18px 0;">No student records found yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <footer th:replace="~{fragments/footer :: footer}"></footer>
+    </div>
+</body>
+
+</html>
